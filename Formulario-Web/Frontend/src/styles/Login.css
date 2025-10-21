@@ -1,0 +1,366 @@
+/* Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Permitir scroll en el body si el contenido es más grande que la ventana */
+body, html {
+    min-height: 100%; /* Permite que el body se expanda más allá del 100% */
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(to bottom right, #eef2f7, #e0f2fe);
+    /* Aseguramos que el scroll lo maneje el body/html por defecto si el contenido excede la ventana */
+    overflow-y: auto; /* IMPORTANTE: Permite que la ventana del navegador genere el scroll */
+}
+
+/* Contenedor principal de la página de login */
+.login-page-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    /* Usamos min-height para que se expanda, pero no forzamos un scroll aquí */
+    min-height: 100vh;
+    padding: 20px;
+    /* Eliminar overflow-y: auto; aquí si queremos que el body lo maneje */
+    /* overflow-y: visible; (o simplemente no declararlo) */
+}
+
+/* Caja principal que divide el login y el gráfico */
+.login-box-split {
+    display: flex;
+    width: 950px;
+    max-width: 100%;
+    background-color: #ffffff;
+    border-radius: 20px;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+    /* Ya no necesitamos overflow: hidden; aquí, el contenido puede desbordarse verticalmente si es necesario */
+    /* position: relative; */ /* Mantener si necesitas posicionamiento para otros elementos hijos, sino no es crítico para el scroll */
+}
+
+/* Panel izquierdo: Formulario de Login/Registro */
+.login-form-panel {
+    flex: 1;
+    padding: 60px 45px;
+    background-color: #ffffff;
+    display: flex;
+    flex-direction: column;
+    /* Eliminar cualquier restricción de altura máxima o scroll interno */
+    /* Los contenidos simplemente fluirán y empujarán al contenedor padre si son largos */
+    justify-content: flex-start; /* Asegurarse de que el contenido empiece desde arriba */
+    max-height: none; /* Elimina cualquier altura máxima que cause scroll interno */
+    overflow-y: visible; /* Asegura que el panel no genere su propio scroll */
+    -ms-overflow-style: initial; /* Restablecer para evitar ocultar barras del body */
+    scrollbar-width: initial; /* Restablecer para evitar ocultar barras del body */
+}
+/* Asegurarse de que no haya reglas WebKit específicas ocultando el scroll aquí */
+.login-form-panel::-webkit-scrollbar {
+    display: initial; /* O restablecer a auto si fue 'none' antes */
+}
+
+
+/* Panel derecho: Gráfico o imagen */
+.login-graphic-panel {
+    flex: 1;
+    background: linear-gradient(to top right, #4f46e5, #3b82f6);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 30px;
+}
+
+.login-graphic-panel img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* Elementos del encabezado (ej. flecha de retorno) */
+.login-header-elements {
+    margin-bottom: 25px;
+}
+
+.back-arrow {
+    font-size: 24px;
+    color: #4f46e5;
+    cursor: pointer;
+}
+
+/* Contenido principal del formulario */
+.login-form-panel h2 {
+    font-size: 26px;
+    color: #111827;
+    margin-bottom: 10px;
+}
+
+.login-info-text {
+    color: #6b7280;
+    font-size: 0.95em;
+    margin-bottom: 25px;
+}
+
+.register-link {
+    color: #4f46e5;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.register-link:hover {
+    text-decoration: underline;
+}
+
+.error-message {
+    background-color: #ffebee;
+    color: #d32f2f;
+    border: 1px solid #ef9a9a;
+    padding: 10px 15px;
+    border-radius: 5px;
+    margin-bottom: 20px;
+    font-size: 0.9rem;
+    text-align: left;
+}
+
+/* Contenedor general para grupos de input (label + input) */
+.input-group-custom {
+    margin-bottom: 20px;
+    position: relative;
+}
+
+.input-group-custom label {
+    font-size: 0.9em;
+    color: #374151;
+    margin-bottom: 5px;
+    display: block;
+}
+
+.input-group-custom input {
+    width: 100%;
+    padding: 12px;
+    border-radius: 10px;
+    border: 1px solid #d1d5db;
+    background-color: #f9fafb;
+    transition: border 0.3s;
+    box-sizing: border-box;
+}
+
+.input-group-custom input:focus {
+    outline: none;
+    border-color: #3b82f6;
+    background-color: #fff;
+}
+
+/* ESTILOS ESPECÍFICOS PARA EL CAMPO DE CONTRASEÑA Y EL ICONO DE OJO */
+.input-group-custom.password-input-group input {
+    padding-right: 45px;
+}
+
+.password-toggle-icon {
+    position: absolute;
+    right: 15px;
+    top: calc(50% + 12px);
+    transform: translateY(-50%);
+    cursor: pointer;
+    font-size: 1.2rem;
+    color: #888;
+    user-select: none;
+    z-index: 10;
+}
+
+.password-toggle-icon:hover {
+    color: #555;
+}
+/* FIN ESTILOS ESPECÍFICOS PARA CONTRASEÑA */
+
+
+/* Checkbox "Recordarme" */
+.remember-me-group {
+    display: flex;
+    align-items: center;
+    margin-bottom: 30px;
+    font-size: 0.9em;
+    color: #4b5563;
+}
+
+.custom-checkbox {
+    margin-right: 8px;
+    width: auto;
+}
+
+/* Contenedor de botones de acción */
+.login-buttons-container {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.login-button {
+    padding: 14px;
+    font-size: 1em;
+    border: none;
+    border-radius: 10px;
+    color: #fff;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.2s;
+    font-weight: 500;
+}
+
+.login-button:hover {
+    transform: scale(1.02);
+}
+
+/* Estilos de botones por rol (Admin y Docente) */
+.admin-button {
+    background: linear-gradient(to right, #7c3aed, #6366f1);
+}
+
+.admin-button:hover {
+    background: linear-gradient(to right, #6d28d9, #4f46e5);
+}
+
+.docente-button {
+    background: linear-gradient(to right, #10b981, #22d3ee);
+}
+
+.docente-button:hover {
+    background: linear-gradient(to right, #059669, #0ea5e9);
+}
+
+/* ESTILOS PARA LA SELECCIÓN DE ROL (botones de radio personalizados) */
+
+.role-selection-group label {
+    margin-bottom: 10px;
+}
+
+.role-options-container {
+    display: flex;
+    flex-direction: column; /* Esto hará que las opciones se apilen verticalmente siempre */
+    gap: 15px;
+    /* flex-wrap: wrap; ya no es necesario si siempre es columna */
+    margin-top: 5px;
+}
+
+.role-option {
+    flex: none; /* Desactiva el crecimiento flexible */
+    width: 100%; /* Asegura que ocupe todo el ancho disponible */
+    min-width: unset; /* Quita el mínimo ancho si lo tenías antes */
+    background-color: #f0f4f8;
+    border: 2px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 15px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    user-select: none;
+}
+
+.role-option:hover {
+    background-color: #e6edf4;
+    border-color: #cbd5e1;
+    transform: translateY(-2px);
+}
+
+.role-option.selected {
+    background-color: #4f46e5;
+    border-color: #4f46e5;
+    color: white;
+    box-shadow: 0 4px 15px rgba(79, 70, 229, 0.3);
+}
+
+.role-option.selected .fa-solid {
+    color: white;
+}
+
+.role-option .fa-solid {
+    font-size: 2.2rem;
+    margin-bottom: 10px;
+    color: #6366f1;
+    transition: color 0.3s ease;
+}
+
+.role-option span {
+    font-size: 1em;
+    font-weight: 600;
+    color: #374151;
+    transition: color 0.3s ease;
+}
+
+.role-option.selected span {
+    color: white;
+}
+
+.hidden-radio {
+    display: none;
+}
+
+/* Diseño Responsivo */
+@media (max-width: 850px) {
+    .login-box-split {
+        flex-direction: column;
+        width: 95%;
+        /* Quitamos max-height y overflow aquí para que la página completa haga scroll */
+        /* max-height: calc(100vh - 40px); */
+        /* overflow-y: auto; */
+        /* Eliminamos las reglas de ocultar scrollbar aquí también */
+        -ms-overflow-style: initial;
+        scrollbar-width: initial;
+    }
+    .login-box-split::-webkit-scrollbar {
+        display: initial;
+    }
+
+    .login-graphic-panel {
+        display: none;
+    }
+
+    .login-form-panel {
+        padding: 40px 30px;
+        /* Quitamos cualquier max-height u overflow aquí, el contenido fluye libremente */
+        max-height: none;
+        overflow-y: visible;
+    }
+}
+
+/* El media query para .role-options-container en 600px ya no es necesario
+   si .role-options-container siempre es 'column'. Puedes dejarlo o quitarlo.
+   Lo dejo comentado si prefieres tenerlo de referencia, pero el estilo principal
+   ya lo maneja.
+*/
+/*
+@media (max-width: 600px) {
+    .role-options-container {
+        flex-direction: column;
+        gap: 10px;
+    }
+    .role-option {
+        min-width: 100%;
+        padding: 12px 15px;
+    }
+    .role-option .fa-solid {
+        font-size: 1.8rem;
+        margin-bottom: 8px;
+    }
+}
+*/
+
+@media (max-width: 480px) {
+    .login-form-panel {
+        padding: 25px 20px;
+    }
+
+    .login-form-panel h2 {
+        font-size: 22px;
+    }
+
+    .login-info-text {
+        font-size: 0.9em;
+    }
+
+    .login-button {
+        padding: 12px;
+        font-size: 0.95em;
+    }
+}

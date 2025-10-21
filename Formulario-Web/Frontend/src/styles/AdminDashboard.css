@@ -1,0 +1,432 @@
+/* AdminDashboard.css - Diseño Suave y Minimalista */
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    min-height: 100vh;
+    color: #4a5568;
+}
+
+/* Container principal */
+.admin-dashboard-container {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background: #e4eaef;
+}
+
+/* Dashboard main */
+.dashboard-main {
+    display: flex;
+    flex: 1;
+    gap: 1.5rem;
+    padding: 1.5rem;
+    max-width: 1200px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+/* Sidebar */
+.sidebar {
+    background: white;
+    border-radius: 16px;
+    padding: 1.5rem;
+    width: 280px;
+    height: fit-content;
+    position: sticky; /* Mantén el sidebar visible al hacer scroll */
+    top: 1.5rem; /* Separación de la parte superior */
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+    border: 1px solid #e2e8f0;
+    transition: all 0.3s ease;
+    z-index: 10; /* Asegura que esté por encima de otros elementos si se superponen */
+}
+
+.sidebar:hover {
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+}
+
+.sidebar h2 {
+    color: #2d3748;
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin-bottom: 1.5rem;
+    text-align: center;
+    padding-bottom: 1rem;
+    border-bottom: 2px solid #e2e8f0;
+}
+
+.sidebar nav ul {
+    list-style: none;
+    margin-bottom: 1.5rem;
+}
+
+.sidebar nav li {
+    margin-bottom: 0.5rem;
+    padding: 0.875rem 1rem;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    color: #718096;
+    font-weight: 500;
+    font-size: 0.9rem;
+}
+
+.sidebar nav li:hover {
+    background: #f7fafc;
+    color: #4a5568;
+    transform: translateX(4px);
+}
+
+.sidebar nav li.active {
+    background: #ebf8ff;
+    color: #3182ce;
+    font-weight: 600;
+    border-left: 3px solid #3182ce;
+}
+
+/* Botón de logout */
+.logout-btn {
+    width: 100%;
+    padding: 0.875rem;
+    background: #fed7d7;
+    color: #c53030;
+    border: none;
+    border-radius: 10px;
+    font-weight: 500;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.logout-btn:hover {
+    background: #feb2b2;
+    transform: translateY(-1px);
+}
+
+/* Content Area */
+.content-area {
+    flex: 1;
+    background: white;
+    border-radius: 16px;
+    padding: 2rem;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+    border: 1px solid #e2e8f0;
+}
+
+/* Form Container */
+.form-container {
+    background: #f8fafc;
+    border-radius: 12px;
+    padding: 1.5rem;
+    margin-bottom: 2rem;
+    border: 1px solid #e2e8f0;
+}
+
+.form-container h3 {
+    color: #2d3748;
+    font-size: 1.25rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+    text-align: center;
+}
+
+.form-container input {
+    width: 100%;
+    padding: 0.875rem 1rem;
+    margin-bottom: 1rem;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    font-family: inherit;
+    background: white;
+    transition: all 0.2s ease;
+}
+
+.form-container input:focus {
+    outline: none;
+    border-color: #90cdf4;
+    box-shadow: 0 0 0 3px rgba(144, 205, 244, 0.1);
+}
+
+.form-container input::placeholder {
+    color: #a0aec0;
+    font-weight: 400;
+}
+
+/* Form Buttons */
+.form-buttons {
+    display: flex;
+    gap: 0.75rem;
+    justify-content: center;
+    margin-top: 1rem;
+}
+
+/* Buttons */
+.btn {
+    padding: 0.75rem 1.5rem;
+    border: none;
+    border-radius: 8px;
+    font-weight: 500;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-family: inherit;
+    min-width: 100px;
+}
+
+.btn-primary {
+    background: #4299e1;
+    color: white;
+}
+
+.btn-primary:hover {
+    background: #3182ce;
+    transform: translateY(-1px);
+}
+
+.btn-secondary {
+    background: #e2e8f0;
+    color: #4a5568;
+}
+
+.btn-secondary:hover {
+    background: #cbd5e0;
+    transform: translateY(-1px);
+}
+
+.btn-danger {
+    background: #fc8181;
+    color: white;
+}
+
+.btn-danger:hover {
+    background: #f56565;
+    transform: translateY(-1px);
+}
+
+/* Data Table */
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    margin-top: 1rem;
+}
+
+/* Wrapper for responsive tables */
+.table-responsive {
+    overflow-x: auto; /* Allows horizontal scrolling for table content */
+    -webkit-overflow-scrolling: touch; /* Smooth scrolling on iOS */
+    margin-bottom: 1rem;
+}
+
+
+.data-table th {
+    background: #f7fafc;
+    color: #4a5568;
+    font-weight: 600;
+    padding: 1rem;
+    text-align: left;
+    font-size: 0.875rem;
+    border-bottom: 1px solid #e2e8f0;
+    white-space: nowrap; /* Prevent header text from wrapping by default */
+}
+
+.data-table td {
+    padding: 1rem;
+    border-bottom: 1px solid #f1f5f9;
+    color: #4a5568;
+    font-size: 0.9rem;
+    transition: all 0.2s ease;
+    /* white-space: nowrap; <-- We'll override this in media queries for responsiveness */
+}
+
+.data-table tbody tr:hover {
+    background: #f8fafc;
+}
+
+.data-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* Table Actions - Default (larger screens) */
+.data-table td .btn {
+    padding: 0.5rem 0.875rem;
+    margin-right: 0.5rem; /* Space between buttons when they are side-by-side */
+    font-size: 0.8rem;
+    min-width: auto;
+    display: inline-block; /* Ensure they stay inline by default */
+}
+.data-table td .btn:last-child {
+    margin-right: 0; /* Remove right margin for the last button in a sequence */
+}
+
+
+/* Section Titles */
+.content-area h3 {
+    color: #2d3748;
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid #e2e8f0;
+}
+
+/* Empty State */
+.data-table td[colspan] {
+    text-align: center;
+    color: #a0aec0;
+    font-style: italic;
+    padding: 2rem;
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+    .dashboard-main {
+        flex-direction: column;
+        gap: 1rem;
+        padding: 1rem;
+    }
+
+    .sidebar {
+        width: 100%;
+        position: static; /* No longer sticky on smaller screens */
+        margin-bottom: 1rem;
+    }
+
+    .sidebar nav ul {
+        display: flex;
+        flex-wrap: wrap; /* Allow navigation items to wrap */
+        gap: 0.5rem;
+        margin-bottom: 1rem;
+        justify-content: center; /* Center items if they don't fill the row */
+    }
+
+    .sidebar nav li {
+        flex: 1 1 auto; /* Allow items to grow/shrink, distribute space */
+        text-align: center;
+        margin-bottom: 0;
+        min-width: unset; /* Remove fixed min-width for more flexibility */
+        padding: 0.75rem 0.5rem; /* Adjusted padding */
+    }
+}
+
+@media (max-width: 768px) {
+    .dashboard-main {
+        padding: 0.75rem; /* Reduce padding on very small screens */
+        gap: 0.75rem;
+    }
+
+    .content-area {
+        padding: 1rem; /* Reduce content area padding */
+    }
+
+    .form-buttons {
+        flex-direction: column; /* Stack form buttons vertically */
+        gap: 0.5rem;
+    }
+
+    .btn {
+        width: 100%; /* Make form buttons full width when stacked */
+    }
+
+    /* Table specific adjustments for mobile */
+    .data-table {
+        font-size: 0.8rem; /* Smaller font for tables on mobile */
+    }
+
+    .data-table th,
+    .data-table td {
+        padding: 0.75rem 0.5rem; /* Adjusted cell padding */
+        white-space: normal; /* Allow text within cells to wrap */
+    }
+
+    /* Crucial: Make the action cell a flex container for its buttons */
+    .data-table td:last-child { /* Target the last td in each row (where actions are) */
+        display: flex;
+        flex-direction: column; /* Stack buttons vertically */
+        align-items: center; /* Center buttons horizontally within the cell */
+        gap: 0.5rem; /* Space between stacked buttons */
+    }
+
+    /* Style for buttons within the action cell */
+    .data-table td:last-child .btn {
+        display: block; /* Make each button a block-level element */
+        width: 90%; /* Occupy most of the width of the flex container (td) */
+        margin: 0 auto; /* Center buttons horizontally if they don't take full width */
+        font-size: 0.75rem; /* Slightly smaller font for action buttons */
+    }
+    
+    /* Remove any leftover right margin from the default rule */
+    .data-table td:last-child .btn:last-child {
+        margin-right: 0;
+    }
+}
+
+/* Scroll suave */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Scrollbar personalizado */
+::-webkit-scrollbar {
+    width: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f1f5f9;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #cbd5e0;
+    border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #a0aec0;
+}
+
+/* Animaciones suaves */
+.fade-in {
+    animation: fadeIn 0.3s ease-in;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Estados de focus mejorados */
+.btn:focus,
+.sidebar nav li:focus {
+    outline: 2px solid #90cdf4;
+    outline-offset: 2px;
+}
+
+/* Mejoras de accesibilidad */
+.btn:focus-visible,
+input:focus-visible {
+    outline: 2px solid #4299e1;
+    outline-offset: 2px;
+}
+
+/* Transiciones suaves globales */
+* {
+    transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+}

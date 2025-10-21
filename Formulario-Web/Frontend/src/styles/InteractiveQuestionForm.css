@@ -1,0 +1,129 @@
+/* CONTENEDOR PRINCIPAL DEL FORMULARIO */
+.interactive-question-form {
+  background-color: #f9f9f9;
+  padding: 20px;
+  margin-bottom: 25px;
+  border-left: 5px solid #3f51b5;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+/* GRUPO DE FORMULARIO */
+.form-group {
+  margin-bottom: 20px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 600;
+  color: #333;
+}
+
+.form-group input[type="text"],
+.form-group input[type="file"],
+.form-group textarea {
+  width: 100%;
+  padding: 10px;
+  font-size: 15px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  box-sizing: border-box;
+}
+
+/* BOTÓN GUARDAR TAMAÑO */
+.interactive-question-form button {
+  font-size: 14px;
+  padding: 6px 12px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+/* ESTILO BOTÓN AÑADIR RESPUESTA */
+.add-answer {
+  background-color: #3f51b5;
+  color: white;
+  padding: 2px 6px; /* más pequeño aún */
+  border: none;
+  border-radius: 3px;
+  font-size: 11px; /* más pequeño aún */
+  line-height: 1;
+}
+
+.add-answer:hover {
+  background-color: #2c3e91;
+}
+
+.delete-answer {
+  background-color: #dc3545;
+  color: white;
+  padding: 2px 6px;
+  border: none;
+  border-radius: 3px;
+  font-size: 11px;
+  line-height: 1;
+}
+
+.delete-answer:hover {
+  background-color: #b02a37;
+}
+
+/* IMÁGENES DE RESPUESTA */
+.interactive-question-form img {
+  max-width: 150px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  margin-top: 5px;
+}
+
+/* RADIOS PARA RESPUESTA CORRECTA */
+input[type="radio"] {
+  margin-right: 6px;
+  transform: scale(1.2);
+  cursor: pointer;
+}
+
+/* SECCIÓN DE CAMBIO DE TAMAÑO DE IMAGEN */
+.image-size-control {
+  margin-top: 10px;
+  background: #f0f0f0;
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.image-size-control input[type="text"] {
+  padding: 6px;
+  width: 100px;
+  border-radius: 5px;
+  border: 1px solid #aaa;
+}
+
+.image-size-control button {
+  background-color: #007bff;
+  color: white;
+  padding: 6px 12px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.image-size-control button:hover {
+  background-color: #0056b3;
+}
+
+img.original-highlight {
+  border: 3px solid #28a745 !important; /* verde intenso */
+  border-radius: 6px;
+  padding: 2px;
+}
+/* En tu archivo InteractiveQuestionForm.css */
+.answer-images-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 10px;
+}

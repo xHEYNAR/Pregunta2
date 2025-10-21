@@ -1,0 +1,496 @@
+/* src/pages/Home.css */
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap");
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Poppins", sans-serif;
+  background: #f2f4f8;
+  min-height: 100vh;
+}
+
+.home-container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.home-main {
+  flex: 1;
+  padding: 30px 20px; /* Menos espacio a los lados */
+  width: 100%;
+  max-width: 1200px; /* Establecer un max-width para el contenido principal */
+  margin: 0 auto; /* Centrar el contenido principal */
+  box-sizing: border-box;
+}
+
+.home-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+  flex-wrap: wrap; /* Permite que los elementos se envuelvan en pantallas pequeñas */
+  gap: 15px; /* Espacio entre los elementos del encabezado */
+}
+
+.home-header h1 {
+  color: #3f51b5;
+  font-size: 28px; /* Ajustado para mejor legibilidad en desktop */
+  flex-basis: auto; /* Permite que el título se ajuste automáticamente */
+  text-align: left; /* Alineado a la izquierda por defecto */
+  margin-right: auto; /* Empuja las acciones a la derecha en desktop */
+}
+
+.home-header-actions {
+  display: flex;
+  gap: 15px; /* Espacio entre los botones */
+  justify-content: flex-end; /* Alinea los botones a la derecha en desktop */
+  flex-basis: auto; /* Permite que los botones se ajusten automáticamente */
+}
+
+.crear-btn {
+  background-color: #3f51b5;
+  color: white;
+  padding: 10px 18px;
+  border: none;
+  border-radius: 6px;
+  font-size: 14px;
+  cursor: pointer;
+  white-space: nowrap; /* Evita que el texto del botón se rompa */
+  transition: background-color 0.3s ease;
+}
+
+.crear-btn:hover {
+  background-color: #303f9f;
+}
+
+/* Estilo para el botón "Cerrar Sesión" en Home.jsx */
+.home-header-actions button[style] {
+  /* Apunta al botón con estilos inline para sobrescribirlos */
+  padding: 10px 20px;
+  background-color: #dc3545;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 16px;
+  margin-left: 0 !important; /* Eliminar margen para que el 'gap' lo maneje, usando !important si es necesario */
+  transition: background-color 0.3s ease;
+  white-space: nowrap; /* Evita que el texto del botón se rompa */
+}
+
+.home-header-actions button[style]:hover {
+  background-color: #c82333;
+}
+
+.formulario-grid {
+  padding-bottom: 30px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+}
+
+.form-card {
+  background: white;
+  border-left: 5px solid #3f51b5;
+  border-radius: 10px;
+  padding: 20px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between; /* Empuja las acciones al final de la tarjeta */
+}
+
+.form-card h2 {
+  font-size: 18px;
+  color: #333;
+  margin-bottom: 5px; /* Pequeño margen debajo del título */
+}
+
+.form-card p {
+  color: #555;
+  margin-top: 6px;
+  flex-grow: 1; /* Permite que la descripción ocupe el espacio disponible */
+}
+
+.card-actions {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 15px;
+  gap: 10px; /* Espacio entre los botones de acción */
+  flex-wrap: wrap; /* Permite que los botones se envuelvan si no hay espacio */
+}
+
+.btn-ver,
+.btn-editar {
+  border: none;
+  padding: 8px 14px; /* Ajustado padding para mejor apariencia */
+  color: white;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 14px; /* Ajustado tamaño de fuente */
+  flex: 1 1 auto; /* Permite que los botones crezcan y se encojan */
+  min-width: 100px; /* Ancho mínimo para evitar que se aplasten */
+  text-align: center;
+  transition: background-color 0.3s ease;
+}
+
+.btn-ver {
+  background-color: #4caf50;
+}
+
+.btn-ver:hover {
+  background-color: #388e3c;
+}
+
+.btn-editar {
+  background-color: #ff9800;
+}
+
+.btn-editar:hover {
+  background-color: #f57c00;
+}
+
+.crear-nuevo {
+  text-align: center;
+  font-size: 16px;
+  color: #3f51b5;
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-weight: bold;
+  border: 2px dashed #3f51b5; /* Borde punteado para el añadir nuevo */
+  background: #e8eaf6; /* Fondo más claro */
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.crear-nuevo:hover {
+  background-color: #c5cbe8;
+  border-color: #303f9f;
+}
+
+.home-guide {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  background-color: white;
+  padding: 30px;
+  border-radius: 15px;
+  margin-top: 30px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+  gap: 20px;
+}
+.guide-left {
+  flex: 1;
+  min-width: 250px;
+}
+.guide-video {
+  flex: 1;
+  min-width: 300px;
+  max-width: 560px;
+  aspect-ratio: 16 / 9;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.guide-video iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+}
+
+.guide-icon {
+  font-size: 40px;
+  color: #3b82f6;
+  flex-shrink: 0;
+  margin-top: 4px;
+  /* Podrías usar un ícono de FontAwesome o SVG aquí */
+  /* Ejemplo: content: '💡'; */
+}
+.guide-content h2 {
+  margin: 0 0 10px;
+  color: #3f51b5;
+}
+.guide-content p {
+  margin: 0 0 10px;
+  font-size: 15px;
+  color: #374151;
+}
+
+.guide-list {
+  padding-left: 20px;
+  margin-bottom: 14px;
+  color: #1f2937;
+  font-size: 15px;
+}
+.guide-list li {
+  margin-bottom: 6px;
+}
+.home-guide h2,
+.home-ranking h2 {
+  color: #3f51b5;
+  margin-bottom: 10px;
+}
+
+.home-guide ol {
+  margin-left: 20px;
+}
+
+.btn-guia {
+  background-color: #3b82f6;
+  color: white;
+  padding: 10px 18px;
+  border-radius: 6px;
+  text-decoration: none;
+  font-size: 14px;
+  display: inline-block;
+  transition: background-color 0.2s ease-in-out;
+}
+
+.btn-guia:hover {
+  background-color: #2563eb;
+}
+.bold {
+  font-weight: 600;
+}
+
+.home-ranking {
+  margin-top: 40px;
+}
+
+.home-ranking h2 {
+  color: #3f51b5;
+  margin-bottom: 20px;
+}
+
+.ranking-grid {
+  display: grid; /* Cambiado de flex a grid para mejor control de columnas */
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); /* Adaptativo */
+  gap: 20px;
+}
+
+.ranking-box {
+  background: white;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  display: flex;
+  flex-direction: column; /* Apila contenido internamente */
+}
+
+.ranking-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.ranking-puesto {
+  font-size: 24px;
+  font-weight: 600;
+  color: #3f51b5;
+}
+
+.ranking-box h3 {
+  margin: 0;
+  font-size: 18px;
+  color: #1f2937;
+}
+
+.ranking-nivel {
+  color: #555;
+  font-size: 14px;
+  margin: 4px 0;
+}
+
+.ranking-desempeno {
+  font-size: 14px;
+  color: #374151;
+  flex-grow: 1; /* Permite que el texto ocupe el espacio */
+}
+
+.ranking-bar {
+  width: 100%;
+  background-color: #e5e7eb;
+  height: 10px;
+  border-radius: 5px;
+  overflow: hidden;
+  margin-top: 10px;
+}
+
+.ranking-fill {
+  height: 100%;
+  background-color: #3b82f6;
+  border-radius: 5px;
+  transition: width 0.3s ease-in-out;
+}
+
+/* Colores de borde personalizados */
+.ranking-box.oro {
+  border-top: 4px solid #facc15;
+}
+
+.ranking-box.plata {
+  border-top: 4px solid #a1a1aa;
+}
+
+.ranking-box.bronce {
+  border-top: 4px solid #fdba74;
+}
+
+.btn-eliminar {
+  background-color: #e53935; /* Rojo elegante */
+  border: none;
+  padding: 8px 14px;
+  color: white;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 14px;
+  flex: 1 1 auto;
+  min-width: 100px;
+  text-align: center;
+  transition: background-color 0.3s ease;
+}
+
+.btn-eliminar:hover {
+  background-color: #c62828;
+}
+
+/* --- Media Queries para Responsividad --- */
+
+/* Para pantallas de tabletas (ej. 768px y abajo) */
+@media (max-width: 768px) {
+  .home-main {
+    padding: 20px 15px; /* Reducir padding en tabletas */
+  }
+
+  .home-header {
+    flex-direction: column; /* Apilar título y acciones */
+    align-items: center;
+    text-align: center;
+  }
+
+  .home-header h1 {
+    font-size: 22px;
+    margin-bottom: 15px;
+    margin-right: 0; /* Eliminar margen derecho para centrar */
+  }
+
+  .home-header-actions {
+    flex-direction: column; /* Apilar los botones "Crear" y "Cerrar Sesión" */
+    width: 100%; /* Ocupar todo el ancho */
+    gap: 10px; /* Reducir espacio entre botones */
+  }
+
+  .crear-btn,
+  .home-header-actions button[style] {
+    width: 100%; /* Botones de encabezado ocupan todo el ancho */
+    margin: 0; /* Eliminar márgenes para que 'gap' los maneje */
+  }
+
+  .formulario-grid {
+    grid-template-columns: 1fr; /* Una columna en pantallas pequeñas */
+    gap: 15px;
+  }
+
+  .form-card {
+    padding: 15px; /* Reducir padding en tarjetas */
+  }
+
+  .card-actions {
+    flex-direction: column; /* Apilar botones "Ver" y "Editar" */
+    gap: 10px;
+  }
+
+  .btn-ver,
+  .btn-editar {
+    width: 100%; /* Ocupar todo el ancho disponible */
+    font-size: 13px; /* Reducir tamaño de fuente de botones */
+  }
+
+  .home-guide {
+    flex-direction: column; /* Apilar ícono y contenido de la guía */
+    align-items: center;
+    text-align: center;
+    padding: 20px;
+    margin-top: 30px;
+  }
+
+  .guide-icon {
+    margin-bottom: 15px; /* Espacio debajo del ícono */
+    margin-top: 0;
+  }
+
+  .guide-content {
+    width: 100%; /* Asegurar que el contenido de la guía ocupe el ancho */
+  }
+
+  .guide-content h2,
+  .guide-content p {
+    text-align: center; /* Centrar texto en la guía */
+  }
+
+  .guide-list {
+    padding-left: 0; /* Quitar padding si el texto está centrado */
+    text-align: left; /* Alinear lista a la izquierda */
+    width: 100%; /* Ocupar todo el ancho para la lista */
+    margin-left: auto;
+    margin-right: auto;
+    max-width: 300px; /* Limitar ancho para legibilidad */
+  }
+  .guide-list li {
+    text-align: left; /* Asegurar alineación de los ítems de la lista */
+  }
+
+  .btn-guia {
+    width: 100%; /* Botón de guía ocupa todo el ancho */
+  }
+
+  .ranking-grid {
+    grid-template-columns: 1fr; /* Una columna para el ranking en móvil */
+    gap: 15px;
+  }
+}
+
+/* Para pantallas de móviles muy pequeñas (ej. 480px y abajo) */
+@media (max-width: 480px) {
+  .home-main {
+    padding: 15px 10px; /* Reducir aún más el padding */
+  }
+
+  .home-header h1 {
+    font-size: 20px; /* Fuente más pequeña para el título */
+  }
+
+  .crear-btn,
+  .home-header-actions button[style] {
+    font-size: 13px; /* Reducir fuente de botones de encabezado */
+    padding: 8px 15px;
+  }
+
+  .form-card h2 {
+    font-size: 16px; /* Fuente más pequeña para títulos de tarjeta */
+  }
+
+  .form-card p {
+    font-size: 14px; /* Fuente más pequeña para descripciones de tarjeta */
+  }
+
+  .btn-guia {
+    font-size: 13px; /* Reducir fuente del botón de guía */
+    padding: 8px 15px;
+  }
+
+  .ranking-puesto {
+    font-size: 20px; /* Reducir tamaño de fuente del puesto en ranking */
+  }
+  .ranking-box h3 {
+    font-size: 16px; /* Reducir tamaño de fuente del título de ranking */
+  }
+}
